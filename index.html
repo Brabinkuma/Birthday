@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Sowmiya ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    animation: bgChange 10s infinite alternate;
+}
+
+@keyframes bgChange {
+    0% { background: #ff9a9e; }
+    50% { background: #fad0c4; }
+    100% { background: #fbc2eb; }
+}
+
+h1 {
+    margin-top: 40px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    background-color: #ff4081;
+    color: white;
+    border-radius: 10px;
+    border: none;
+}
+
+#screen2, #screen3, #final {
+    display: none;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -100px;
+    width: 20px;
+    height: 30px;
+    border-radius: 50%;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    to { transform: translateY(-120vh); }
+}
+
+.heart {
+    position: absolute;
+    color: red;
+    animation: floatHeart 3s linear forwards;
+}
+
+@keyframes floatHeart {
+    to { transform: translateY(-150px); opacity: 0; }
+}
+
+.particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div id="screen1">
+    <h1>🎁 A Surprise for You Sowmiya ❤️</h1>
+    <button onclick="startCountdown()">Start</button>
+</div>
+
+<!-- SCREEN 2 COUNTDOWN -->
+<div id="screen2">
+    <h1 id="count">3</h1>
+</div>
+
+<!-- SCREEN 3 MAIN -->
+<div id="screen3">
+    <h1>🎉 Happy Birthday Sowmiya 🎉</h1>
+    <div>
+        💖 Dear Amma 💖 <br><br>
+        You are our world 🌍 ❤️ <br><br>
+        From your princess 👧<br>
+        <b>B Harlynn Tiya</b>
+    </div>
+    <br>
+    <div id="cake" style="font-size:60px;">🎂</div>
+</div>
+
+<!-- FINAL SCREEN -->
+<div id="final">
+    <h1>❤️ We Love You Amma ❤️</h1>
+</div>
+
+<!-- Sounds -->
+<audio id="music" loop>
+  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mid">
+</audio>
+
+<audio id="boom" src="https://www.soundjay.com/explosion/explosion-01.mp3"></audio>
+
+<script>
+
+let boost = 1;
+
+/* Countdown */
+function startCountdown() {
+    document.getElementById("screen1").style.display = "none";
+    document.getElementById("screen2").style.display = "block";
+
+    let count = 3;
+    let interval = setInterval(() => {
+        document.getElementById("count").innerText = count;
+        count--;
+        if (count < 0) {
+            clearInterval(interval);
+            showMain();
+        }
+    }, 1000);
+}
+
+/* Show main */
+function showMain() {
+    document.getElementById("screen2").style.display = "none";
+    document.getElementById("screen3").style.display = "block";
+    document.getElementById("music").play();
+
+    balloons();
+    rockets();
+    confetti();
+
+    setTimeout(() => {
+        document.getElementById("screen3").style.display = "none";
+        document.getElementById("final").style.display = "block";
+    }, 15000);
+}
+
+/* Cake cut */
+document.addEventListener("click", function(e) {
+    explode(e.clientX, e.clientY);
+    heart(e.clientX, e.clientY);
+    boost++;
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("cake").onclick = () => {
+        document.getElementById("cake").innerHTML = "🍰🍰";
+        alert("Cake Cut 🎉");
+    };
+});
+
+/* Balloons */
+function balloons() {
+    setInterval(() => {
+        for (let i = 0; i < 3; i++) {
+            let b = document.createElement("div");
+            b.className = "balloon";
+            b.style.left = Math.random()*window.innerWidth + "px";
+            b.style.background = color();
+            b.style.animationDuration = (3 + Math.random()*3) + "s";
+            document.body.appendChild(b);
+            setTimeout(()=>b.remove(),6000);
+        }
+    }, 300);
+}
+
+/* Rockets */
+function rockets() {
+    setInterval(() => {
+        for(let j=0;j<boost/2;j++){
+            let x = Math.random()*window.innerWidth;
+            explode(x, window.innerHeight*0.2);
+        }
+    }, 800);
+}
+
+/* Explosion */
+function explode(x,y){
+    let sound = document.getElementById("boom");
+    sound.currentTime=0;
+    sound.play();
+
+    for(let i=0;i<40;i++){
+        let p=document.createElement("div");
+        p.className="particle";
+        p.style.background=color();
+        p.style.left=x+"px";
+        p.style.top=y+"px";
+        document.body.appendChild(p);
+
+        let angle=Math.random()*2*Math.PI;
+        let dist=100+Math.random()*120;
+
+        p.animate([
+            {transform:"translate(0,0)",opacity:1},
+            {transform:`translate(${Math.cos(angle)*dist}px,${Math.sin(angle)*dist}px)`,opacity:0}
+        ],{duration:1200});
+
+        setTimeout(()=>p.remove(),1200);
+    }
+}
+
+/* Hearts */
+function heart(x,y){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️ Love you Amma";
+    h.style.left=x+"px";
+    h.style.top=y+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),3000);
+}
+
+/* Confetti */
+function confetti(){
+    setInterval(()=>{
+        let c=document.createElement("div");
+        c.className="particle";
+        c.style.background=color();
+        c.style.left=Math.random()*window.innerWidth+"px";
+        c.style.top="0px";
+        document.body.appendChild(c);
+
+        c.animate([
+            {transform:"translateY(0)"},
+            {transform:"translateY(100vh)"}
+        ],{duration:3000});
+
+        setTimeout(()=>c.remove(),3000);
+    },200);
+}
+
+/* Colors */
+function color(){
+    const c=["#ff4d4d","#4da6ff","#66ff66","#ffcc00","#ff66cc","#ff884d","#00e6e6"];
+    return c[Math.floor(Math.random()*c.length)];
+}
+
+</script>
+
+</body>
+</html>
